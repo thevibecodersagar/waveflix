@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const ADSTERRA_POPUNDER_SRC =
-  "https://interventioncopiedloitering.com/7f/ba/8a/7fba8a16f1052bde2768194308ebf54f.js";
+  "https://aarems.org/1/ea0b6624392f4516e561df54bbceefaf";
 const POPUNDER_COOLDOWN_MS = 60 * 1000;
 const POPUNDER_STORAGE_KEY = "wf_popunder_last";
 
@@ -56,6 +56,7 @@ function armAdsterraPopunder() {
 
   const s = document.createElement("script");
   s.dataset.adsterraPopunder = "true";
+  s.setAttribute("data-cfasync", "false");
   s.src = ADSTERRA_POPUNDER_SRC;
   s.async = true;
   (document.body || document.documentElement).appendChild(s);

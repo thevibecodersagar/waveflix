@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { AlertTriangle, Server } from "lucide-react";
 import { SERVERS, DEFAULT_SERVER_ID } from "@/lib/servers";
+import { openSmartlink } from "@/lib/ads";
 
 export default function VideoPlayer({
   title,
@@ -96,6 +97,7 @@ export default function VideoPlayer({
               key={s.id}
               whileTap={{ scale: 0.94 }}
               onClick={() => {
+                openSmartlink();
                 if (active) {
                   // same server tapped again -> reload it (handy if it failed to load)
                   setReloadKey((k) => k + 1);

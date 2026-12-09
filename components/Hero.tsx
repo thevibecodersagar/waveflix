@@ -8,6 +8,7 @@ import { Play, Info, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ContentItem, img } from "@/lib/tmdb";
 import { detailsUrl } from "@/lib/utils";
+import { openSmartlink } from "@/lib/ads";
 import { openAppDownloadModal } from "@/lib/appModal";
 
 export default function Hero({ items }: { items: ContentItem[] }) {
@@ -99,7 +100,7 @@ export default function Hero({ items }: { items: ContentItem[] }) {
               {item.overview}
             </p>
             <div className="flex items-center gap-3">
-              <Link href={`/watch/${item.mediaType}/${item.id}`}>
+              <Link href={`/watch/${item.mediaType}/${item.id}`} onClick={() => openSmartlink()}>
                 <motion.span
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.94 }}
@@ -109,7 +110,7 @@ export default function Hero({ items }: { items: ContentItem[] }) {
                   <Play size={16} fill="black" /> Play
                 </motion.span>
               </Link>
-              <Link href={detailsUrl(item.mediaType, item.id, item.title)}>
+              <Link href={detailsUrl(item.mediaType, item.id, item.title)} onClick={() => openSmartlink()}>
                 <motion.span
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.94 }}
