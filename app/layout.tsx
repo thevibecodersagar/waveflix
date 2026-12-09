@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import AmbientBackground from "@/components/AmbientBackground";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import TelegramButton from "@/components/TelegramButton";
-import MonetagOnclick from "@/components/MonetagOnclick";
+import AdsterraPopunder from "@/components/AdsterraPopunder";
 import AppDownloadModal from "@/components/AppDownloadModal";
 import FloatingAppButton from "@/components/FloatingAppButton";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
@@ -162,21 +162,6 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         {/* Adsterra SocialBar */}
-        {/* Adsterra Popunder */}
-        <Script
-          id="adsterra-popunder"
-          src="https://interventioncopiedloitering.com/7f/ba/8a/7fba8a16f1052bde2768194308ebf54f.js"
-          strategy="afterInteractive"
-        />
-
-        {/* Monetag Push Notification */}
-        <Script
-          id="monetag-push"
-          src="https://5gvci.com/act/files/tag.min.js?z=12321229"
-          data-cfasync="false"
-          strategy="afterInteractive"
-        />
-
         {/* Google tag (gtag.js) — Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-TQLZB238N7"
@@ -237,7 +222,7 @@ export default function RootLayout({
 
         <AmbientBackground />
         <KeyboardShortcuts />
-        <MonetagOnclick />
+        <AdsterraPopunder />
         <Navbar />
         <main className="relative z-10 min-h-screen pb-24 md:pb-0 pt-[64px] md:pt-[76px]">
           {children}

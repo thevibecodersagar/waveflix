@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const MONETAG_ZONE = "12339261";
-const MONETAG_SRC = "https://llvpn.com/tag.min.js";
+const ADSTERRA_POPUNDER_SRC =
+  "https://interventioncopiedloitering.com/7f/ba/8a/7fba8a16f1052bde2768194308ebf54f.js";
 const POPUNDER_COOLDOWN_MS = 60 * 1000;
 const POPUNDER_STORAGE_KEY = "wf_popunder_last";
 
@@ -28,7 +28,7 @@ function isInCooldown(): boolean {
   return Date.now() - getLastPopunder() < POPUNDER_COOLDOWN_MS;
 }
 
-/** Neutralize any invisible full-screen click-jacking overlay injected by ad scripts during cooldown. */
+/** Neutralize any invisible full-screen click-jacking overlay during cooldown. */
 function clearClickOverlays() {
   if (!isInCooldown()) return;
   const children = document.body?.children;
@@ -46,14 +46,28 @@ function clearClickOverlays() {
   }
 }
 
+function armAdsterraPopunder() {
+  if (isInCooldown()) return;
+
+  const existing = document.querySelectorAll(
+    `script[data-adsterra-popunder="true"]`
+  );
+  existing.forEach((el) => el.remove());
+
+  const s = document.createElement("script");
+  s.dataset.adsterraPopunder = "true";
+  s.src = ADSTERRA_POPUNDER_SRC;
+  s.async = true;
+  (document.body || document.documentElement).appendChild(s);
+}
+
 /**
- * Manages Monetag Onclick Popunder across all pages with a strict 1-minute
- * cooldown so popunders never fire back-to-back or hijack site clicks.
+ * Manages Adsterra Popunder across all pages with a 1-minute cooldown
+ * so it triggers once every 60 seconds without blocking site clicks.
  */
-export default function MonetagOnclick() {
+export default function AdsterraPopunder() {
   const pathname = usePathname();
 
-  // Install global popunder cooldown guard & overlay cleaner once
   useEffect(() => {
     const win = window as Window & { __wfOrigOpen?: typeof window.open };
     if (!win.__wfOrigOpen) {
@@ -88,28 +102,20 @@ export default function MonetagOnclick() {
     };
     document.addEventListener("pointerdown", onPointerDown, true);
 
+    // Re-arm popunder every 1 minute after cooldown elapses
+    const interval = setInterval(() => {
+      armAdsterraPopunder();
+    }, POPUNDER_COOLDOWN_MS);
+
     return () => {
       observer.disconnect();
       document.removeEventListener("pointerdown", onPointerDown, true);
+      clearInterval(interval);
     };
   }, []);
 
-  // Arm / re-arm Monetag script across route changes only when 1-minute cooldown has elapsed
   useEffect(() => {
-    if (isInCooldown()) return;
-
-    const existing = document.querySelectorAll(
-      `script[data-zone="${MONETAG_ZONE}"]`
-    );
-    if (existing.length > 0) {
-      existing.forEach((el) => el.remove());
-    }
-
-    const s = document.createElement("script");
-    s.dataset.zone = MONETAG_ZONE;
-    s.src = MONETAG_SRC;
-    s.async = true;
-    (document.body || document.documentElement).appendChild(s);
+    armAdsterraPopunder();
   }, [pathname]);
 
   return null;
