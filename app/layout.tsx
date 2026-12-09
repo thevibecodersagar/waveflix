@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import AmbientBackground from "@/components/AmbientBackground";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import TelegramButton from "@/components/TelegramButton";
+import MonetagOnclick from "@/components/MonetagOnclick";
 import AppDownloadModal from "@/components/AppDownloadModal";
 import FloatingAppButton from "@/components/FloatingAppButton";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
@@ -161,6 +162,18 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
         {/* Adsterra SocialBar */}
+        {/* Adsterra Popunder */}
+        <Script
+          id="adsterra-popunder"
+          src="https://interventioncopiedloitering.com/7f/ba/8a/7fba8a16f1052bde2768194308ebf54f.js"
+          strategy="afterInteractive"
+        />
+
+        {/* Monetag Onclick Popunder */}
+        <Script id="monetag-popunder" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12339261',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
+
         {/* Monetag Push Notification */}
         <Script
           id="monetag-push"
@@ -229,6 +242,7 @@ export default function RootLayout({
 
         <AmbientBackground />
         <KeyboardShortcuts />
+        <MonetagOnclick />
         <Navbar />
         <main className="relative z-10 min-h-screen pb-24 md:pb-0 pt-[64px] md:pt-[76px]">
           {children}

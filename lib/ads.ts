@@ -2,7 +2,7 @@
 
 export const SMARTLINK = 'https://interventioncopiedloitering.com/g03g5niay?key=52ba61e02cb2350e4750869bcde8f6bb';
 
-const AD_COOLDOWN_MS = 5 * 60 * 1000;
+const AD_COOLDOWN_MS = 90 * 1000;
 const AD_STORAGE_KEY = 'wf_smartlink_last';
 
 /**

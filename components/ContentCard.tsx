@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { ContentItem, img } from "@/lib/tmdb";
+import { openSmartlink } from "@/lib/ads";
 import { detailsUrl } from "@/lib/utils";
 import { openAppDownloadModal } from "@/lib/appModal";
 
@@ -37,7 +38,11 @@ export default function ContentCard({
         contain: "layout" as React.CSSProperties["contain"],
       }}
     >
-      <Link href={detailsUrl(item.mediaType, item.id, item.title)} className="block group cursor-pointer">
+      <Link
+        href={detailsUrl(item.mediaType, item.id, item.title)}
+        onClick={() => openSmartlink()}
+        className="block group cursor-pointer"
+      >
         <div className="card-glow card-hover rounded-[18px] overflow-hidden bg-base-700 relative">
           <div className="relative aspect-[2/3] overflow-hidden rounded-[16px]">
             <SafeImage

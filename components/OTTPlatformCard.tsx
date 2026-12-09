@@ -4,6 +4,7 @@ import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { OTTPlatform, OTT_LOGO_URL } from "@/lib/ott";
+import { openSmartlink } from "@/lib/ads";
 
 export default function OTTPlatformCard({
   platform,
@@ -23,7 +24,11 @@ export default function OTTPlatformCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.3), ease: [0.22, 1, 0.36, 1] }}
       className={size === "grid" ? "w-full" : "shrink-0"}
     >
-      <Link href={`/ott/${platform.slug}`} className="block group cursor-pointer">
+      <Link
+        href={`/ott/${platform.slug}`}
+        onClick={() => openSmartlink()}
+        className="block group cursor-pointer"
+      >
         <motion.div
           whileTap={{ scale: 0.94 }}
           whileHover={{ scale: 1.04 }}

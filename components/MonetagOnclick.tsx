@@ -1,20 +1,25 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 const MONETAG_ZONE = "12339261";
 const MONETAG_SRC = "https://llvpn.com/tag.min.js";
+const REARM_COOLDOWN_MS = 90 * 1000;
 
 /**
- * Re-arms Monetag Onclick Popunder on every SPA route change (Home, Movies,
- * TV Shows, Anime, Search, Details, Watch, OTT) so impressions fire across
- * all pages and tabs, not just on the initial hard load.
+ * Re-arms Monetag Onclick Popunder across SPA route changes (with a 90s
+ * cooldown so it works on all pages without hijacking every single click).
  */
 export default function MonetagOnclick() {
   const pathname = usePathname();
+  const lastArmedRef = useRef<number>(Date.now());
 
   useEffect(() => {
+    const now = Date.now();
+    if (now - lastArmedRef.current < REARM_COOLDOWN_MS) return;
+    lastArmedRef.current = now;
+
     const existing = document.querySelectorAll(
       `script[data-zone="${MONETAG_ZONE}"]`
     );
