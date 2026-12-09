@@ -2,12 +2,18 @@
 
 export const SMARTLINK = 'https://interventioncopiedloitering.com/g03g5niay?key=52ba61e02cb2350e4750869bcde8f6bb';
 
-const AD_COOLDOWN_MS = 90 * 1000;
+const AD_COOLDOWN_MS = 60 * 1000;
 const AD_STORAGE_KEY = 'wf_smartlink_last';
 
+declare global {
+  interface Window {
+    __wfAllowSmartlink?: boolean;
+  }
+}
+
 /**
- * Opens the Smartlink ad in a new tab at most once per cooldown window
- * so users aren't spammed on every Play or Episode click.
+ * Opens the Smartlink ad in a new tab at most once per 1-minute cooldown
+ * while letting the user's card/play/episode navigation proceed normally.
  */
 export function openSmartlink() {
   if (typeof window === 'undefined') return;
@@ -21,5 +27,10 @@ export function openSmartlink() {
     // Ignore storage errors in restricted/private browsing contexts
   }
 
-  window.open(SMARTLINK, '_blank', 'noopener,noreferrer');
+  window.__wfAllowSmartlink = true;
+  try {
+    window.open(SMARTLINK, '_blank', 'noopener,noreferrer');
+  } finally {
+    window.__wfAllowSmartlink = false;
+  }
 }

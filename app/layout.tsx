@@ -169,11 +169,6 @@ export default function RootLayout({
           strategy="afterInteractive"
         />
 
-        {/* Monetag Onclick Popunder */}
-        <Script id="monetag-popunder" strategy="afterInteractive">
-          {`(function(s){s.dataset.zone='12339261',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
-        </Script>
-
         {/* Monetag Push Notification */}
         <Script
           id="monetag-push"
