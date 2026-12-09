@@ -1,10 +1,9 @@
 "use client";
 
 import SafeImage from "@/components/SafeImage";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { OTTPlatform, OTT_LOGO_URL } from "@/lib/ott";
-import { openSmartlink } from "@/lib/ads";
 
 export default function OTTPlatformCard({
   platform,
@@ -15,13 +14,7 @@ export default function OTTPlatformCard({
   size?: "row" | "grid";
   index?: number;
 }) {
-  const router = useRouter();
   const dims = size === "grid" ? "w-full aspect-square" : "w-[104px] h-[104px] md:w-[128px] md:h-[128px]";
-
-  const handleClick = () => {
-    openSmartlink();
-    router.push(`/ott/${platform.slug}`);
-  };
 
   return (
     <motion.div
@@ -30,7 +23,7 @@ export default function OTTPlatformCard({
       transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.3), ease: [0.22, 1, 0.36, 1] }}
       className={size === "grid" ? "w-full" : "shrink-0"}
     >
-      <div onClick={handleClick} className="block group cursor-pointer">
+      <Link href={`/ott/${platform.slug}`} className="block group cursor-pointer">
         <motion.div
           whileTap={{ scale: 0.94 }}
           whileHover={{ scale: 1.04 }}
@@ -54,7 +47,7 @@ export default function OTTPlatformCard({
         <p className="mt-2 text-center text-[12px] md:text-sm font-semibold text-white/85 line-clamp-1 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-neon-pink group-hover:to-neon-blue transition-all">
           {platform.name}
         </p>
-      </div>
+      </Link>
     </motion.div>
   );
 }
