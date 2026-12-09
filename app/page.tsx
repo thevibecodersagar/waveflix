@@ -84,32 +84,74 @@ export default async function HomePage() {
     console.error("HomePage data fetch failed:", err);
   }
 
-  const heroPool = dailyShuffle(trendingAll, "hero").slice(0, 8);
-  const trendingRow = dailyShuffle(trendingAll, "trending").slice(0, 20);
-  const moviesRow = dailyShuffle(popularMovies, "movies").slice(0, 20);
-  const tvRow = dailyShuffle(popularTV, "tv").slice(0, 20);
-  const animeRow = dailyShuffle([...animeTV.results, ...animeMovies.results], "anime").slice(0, 20);
-  const topRatedRow = dailyShuffle(topRatedMovies, "top-rated").slice(0, 20);
-  const nowPlayingRow = dailyShuffle(nowPlaying, "now-playing").slice(0, 20);
-  const onAirRow = dailyShuffle(onAir, "on-air").slice(0, 20);
+  const heroPool = dailyShuffle(trendingAll, "hero").slice(0, 5);
+  const trendingRow = dailyShuffle(trendingAll, "trending").slice(0, 12);
+  const moviesRow = dailyShuffle(popularMovies, "movies").slice(0, 12);
+  const tvRow = dailyShuffle(popularTV, "tv").slice(0, 12);
+  const animeRow = dailyShuffle([...animeTV.results, ...animeMovies.results], "anime").slice(0, 12);
+  const topRatedRow = dailyShuffle(topRatedMovies, "top-rated").slice(0, 12);
+  const nowPlayingRow = dailyShuffle(nowPlaying, "now-playing").slice(0, 12);
+  const onAirRow = dailyShuffle(onAir, "on-air").slice(0, 12);
 
-  const itemListJsonLd = {
+  const homeJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Trending Today on WaveFlix",
-    itemListElement: trendingRow.slice(0, 10).map((item, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `${SITE_URL}/details/${item.mediaType}/${item.id}`,
-      name: item.title,
-    })),
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE_URL}/#webpage`,
+        url: `${SITE_URL}/`,
+        name: `${SITE_NAME} — Watch Movies, TV Shows & Anime Online Free`,
+        description: SITE_DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "ItemList",
+        name: "Trending Today on WaveFlix",
+        itemListElement: trendingRow.slice(0, 10).map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}/details/${item.mediaType}/${item.id}`,
+          name: item.title,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `What is ${SITE_NAME}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `${SITE_NAME} is an online entertainment guide where you can discover and watch trending movies, TV shows, anime, and OTT platform catalogs.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `How do I search for titles on ${SITE_NAME}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Use the search bar at ${SITE_URL}/search or browse curated categories across Movies, TV Shows, Anime, and OTT platforms.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `How can I contact ${SITE_NAME}?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Visit ${SITE_URL}/contact or email support@waveflix.online for support or DMCA inquiries.`,
+            },
+          },
+        ],
+      },
+    ],
   };
 
   return (
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <Hero items={heroPool} />
 

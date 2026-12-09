@@ -7,9 +7,11 @@ import AmbientBackground from "@/components/AmbientBackground";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import TelegramButton from "@/components/TelegramButton";
 import AdsterraPopunder from "@/components/AdsterraPopunder";
+import WebMCPTools from "@/components/WebMCPTools";
+import Footer from "@/components/Footer";
 import AppDownloadModal from "@/components/AppDownloadModal";
 import FloatingAppButton from "@/components/FloatingAppButton";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_EMAIL, SITE_SAME_AS } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -197,36 +199,57 @@ export default function RootLayout({
 
         {/* Organization + WebSite structured data — helps Google understand
             the brand and can enable the sitelinks search box */}
-        <Script id="ld-organization" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: SITE_NAME,
-            url: SITE_URL,
-            logo: `${SITE_URL}/icon.svg`,
-          })}
-        </Script>
-        <Script id="ld-website" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: SITE_NAME,
-            url: SITE_URL,
-            potentialAction: {
-              "@type": "SearchAction",
-              target: `${SITE_URL}/search?q={search_term_string}`,
-              "query-input": "required name=search_term_string",
-            },
-          })}
-        </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: SITE_NAME,
+                  url: SITE_URL,
+                  description: SITE_DESCRIPTION,
+                  email: SITE_EMAIL,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: `${SITE_URL}/icon.svg`,
+                  },
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "customer support",
+                    email: SITE_EMAIL,
+                    url: `${SITE_URL}/contact`,
+                  },
+                  sameAs: SITE_SAME_AS,
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  name: SITE_NAME,
+                  url: SITE_URL,
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: `${SITE_URL}/search?q={search_term_string}`,
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
 
         <AmbientBackground />
         <KeyboardShortcuts />
         <AdsterraPopunder />
+        <WebMCPTools />
         <Navbar />
         <main className="relative z-10 min-h-screen pb-24 md:pb-0 pt-[64px] md:pt-[76px]">
           {children}
         </main>
+        <Footer />
         <TelegramButton />
         <FloatingAppButton />
         <AppDownloadModal />

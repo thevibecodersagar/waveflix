@@ -81,7 +81,14 @@ export default function Navbar() {
             </nav>
 
             <div className="ml-auto flex items-center gap-3">
-              <form onSubmit={submitSearch} className="w-full max-w-xs">
+              <form
+                onSubmit={submitSearch}
+                className="w-full max-w-xs"
+                {...({
+                  toolname: "search_waveflix",
+                  tooldescription: "Search movies, TV shows, and anime on WaveFlix by title",
+                } as Record<string, string>)}
+              >
                 <div className="relative">
                   <Search
                     size={16}

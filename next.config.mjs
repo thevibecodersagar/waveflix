@@ -92,6 +92,17 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value:
+              '<https://waveflix.online/llms.txt>; rel="llms-txt", <https://waveflix.online/?format=markdown>; rel="alternate"; type="text/markdown", <https://waveflix.online/.well-known/mcp/server-card.json>; rel="mcp-server-card"',
+          },
+          { key: 'Vary', value: 'Accept' },
+        ],
+      },
+      {
         source: '/_next/static/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },

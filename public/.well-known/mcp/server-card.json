@@ -1,0 +1,37 @@
+{
+  "name": "waveflix",
+  "version": "1.0.0",
+  "description": "Search and discover movies, TV shows, anime, and OTT platforms on WaveFlix.",
+  "endpoint": "https://waveflix.online/api/search",
+  "serverInfo": {
+    "name": "waveflix",
+    "version": "1.0.0",
+    "title": "WaveFlix Streaming Catalog",
+    "description": "Search and discover movies, TV shows, anime, and OTT platforms on WaveFlix."
+  },
+  "transport": {
+    "type": "http",
+    "endpoint": "https://waveflix.online/api/search"
+  },
+  "capabilities": {
+    "tools": [
+      {
+        "name": "search_waveflix",
+        "description": "Search movies, TV shows, and anime by title.",
+        "endpoint": "https://waveflix.online/api/search?q={query}"
+      },
+      {
+        "name": "discover_waveflix",
+        "description": "Discover trending and popular movies, TV shows, and anime.",
+        "endpoint": "https://waveflix.online/api/discover"
+      }
+    ],
+    "resources": [
+      {
+        "name": "llms.txt",
+        "uri": "https://waveflix.online/llms.txt"
+      }
+    ]
+  }
+}
+
