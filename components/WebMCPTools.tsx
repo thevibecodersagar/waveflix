@@ -26,6 +26,9 @@ export default function WebMCPTools() {
     const nav = navigator as NavigatorWithModelContext;
     const register = nav.modelContext?.registerTool;
     if (typeof register !== "function") return;
+    const win = window as Window & { __wfWebMCPRegistered?: boolean };
+    if (win.__wfWebMCPRegistered) return;
+    win.__wfWebMCPRegistered = true;
 
     try {
       register({

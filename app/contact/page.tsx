@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME, SITE_URL, SITE_EMAIL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SITE_EMAIL, SITE_PHONE, SITE_ADDRESS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -22,10 +22,21 @@ export default function ContactPage() {
         <p className="text-sm text-white/60">Support &amp; Legal Email</p>
         <a
           href={`mailto:${SITE_EMAIL}`}
-          className="text-lg font-bold text-neon-cyan hover:underline"
+          className="block text-lg font-bold text-neon-cyan hover:underline"
         >
           {SITE_EMAIL}
         </a>
+        <p className="text-sm text-white/60 pt-2">Telephone</p>
+        <a
+          href={`tel:${SITE_PHONE}`}
+          className="block text-base font-semibold text-white hover:underline"
+        >
+          {SITE_PHONE}
+        </a>
+        <p className="text-sm text-white/60 pt-2">Mailing Address</p>
+        <p className="text-sm text-white/80">
+          {SITE_ADDRESS.streetAddress}, {SITE_ADDRESS.addressLocality}, {SITE_ADDRESS.addressRegion} {SITE_ADDRESS.postalCode}, {SITE_ADDRESS.addressCountry}
+        </p>
       </div>
       <div className="pt-4 border-t border-white/10 flex flex-wrap gap-4 text-sm">
         <Link href="/about" className="text-neon-cyan hover:underline">

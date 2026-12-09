@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE_NAME, SITE_EMAIL } from "@/lib/site";
+import { SITE_NAME, SITE_EMAIL, SITE_PHONE, SITE_ADDRESS } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -10,6 +10,12 @@ export default function Footer() {
           <a href={`mailto:${SITE_EMAIL}`} className="hover:text-white transition-colors">
             {SITE_EMAIL}
           </a>
+          <a href={`tel:${SITE_PHONE}`} className="hover:text-white transition-colors">
+            {SITE_PHONE}
+          </a>
+          <span className="text-white/40">
+            {SITE_ADDRESS.streetAddress}, {SITE_ADDRESS.addressLocality}, {SITE_ADDRESS.addressRegion} {SITE_ADDRESS.postalCode}
+          </span>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
           <Link href="/about" className="hover:text-white transition-colors">

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import AmbientBackground from "@/components/AmbientBackground";
@@ -11,7 +10,7 @@ import WebMCPTools from "@/components/WebMCPTools";
 import Footer from "@/components/Footer";
 import AppDownloadModal from "@/components/AppDownloadModal";
 import FloatingAppButton from "@/components/FloatingAppButton";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_EMAIL, SITE_SAME_AS } from "@/lib/site";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_EMAIL, SITE_PHONE, SITE_ADDRESS, SITE_SAME_AS } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -212,6 +211,11 @@ export default function RootLayout({
                   url: SITE_URL,
                   description: SITE_DESCRIPTION,
                   email: SITE_EMAIL,
+                  telephone: SITE_PHONE,
+                  address: {
+                    "@type": "PostalAddress",
+                    ...SITE_ADDRESS,
+                  },
                   logo: {
                     "@type": "ImageObject",
                     url: `${SITE_URL}/icon.svg`,
@@ -220,6 +224,7 @@ export default function RootLayout({
                     "@type": "ContactPoint",
                     contactType: "customer support",
                     email: SITE_EMAIL,
+                    telephone: SITE_PHONE,
                     url: `${SITE_URL}/contact`,
                   },
                   sameAs: SITE_SAME_AS,
@@ -253,9 +258,11 @@ export default function RootLayout({
         <TelegramButton />
         <FloatingAppButton />
         <AppDownloadModal />
-
-        {/* Vercel Web Analytics */}
-        <Analytics />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var mc=navigator.modelContext;if(!mc||typeof mc.registerTool!=='function')return;if(window.__wfWebMCPRegistered)return;window.__wfWebMCPRegistered=true;mc.registerTool({name:'search_waveflix',description:'Search movies, TV shows, and anime on WaveFlix by title.',inputSchema:{type:'object',properties:{query:{type:'string',description:'Title or keyword to search for'}},required:['query']},execute:function(i){var q=String((i&&i.query)||'').trim();if(!q)return Promise.resolve({results:[]});return fetch('/api/search?q='+encodeURIComponent(q)).then(function(r){return r.json();});}});mc.registerTool({name:'discover_waveflix',description:'Discover trending or popular movies, TV shows, and anime.',inputSchema:{type:'object',properties:{type:{type:'string',enum:['movie','tv']},page:{type:'number'}}},execute:function(i){var t=(i&&i.type)==='tv'?'tv':'movie';var p=Number(i&&i.page)||1;return fetch('/api/discover?type='+t+'&page='+p).then(function(r){return r.json();});}});}catch(e){}})();`,
+          }}
+        />
       </body>
     </html>
   );
