@@ -101,7 +101,10 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       { url: `${SITE_URL}/tv-shows`, lastModified: today },
       { url: `${SITE_URL}/anime`, lastModified: today },
       { url: `${SITE_URL}/ott`, lastModified: today },
-      { url: `${SITE_URL}/search`, lastModified: today },
+      { url: `${SITE_URL}/about`, lastModified: today },
+      { url: `${SITE_URL}/contact`, lastModified: today },
+      { url: `${SITE_URL}/terms`, lastModified: today },
+      { url: `${SITE_URL}/privacy`, lastModified: today },
     ];
 
     let ottRoutes: MetadataRoute.Sitemap = [];
@@ -113,20 +116,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       }));
     } catch {}
 
-    const searchQueries = [
-      "action", "comedy", "drama", "horror", "romance", "sci-fi", "thriller",
-      "adventure", "animation", "crime", "documentary", "family", "fantasy",
-      "history", "mystery", "war", "western", "k-drama", "anime", "bollywood",
-      "hollywood", "hindi-dubbed", "south-indian", "marvel", "dc", "netflix-series",
-      "trending", "popular", "2026-movies", "top-rated"
-    ];
-
-    const searchRoutes: MetadataRoute.Sitemap = searchQueries.map((q) => ({
-      url: `${SITE_URL}/search?q=${encodeURIComponent(q)}`,
-      lastModified: today,
-    }));
-
-    return [...staticRoutes, ...ottRoutes, ...searchRoutes];
+    return [...staticRoutes, ...ottRoutes];
   }
 
   if (id === 1) {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Tv2 } from "lucide-react";
 import { getOTTPlatforms } from "@/lib/ott";
 import OTTPlatformCard from "@/components/OTTPlatformCard";
-import { SITE_URL } from "@/lib/site";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -11,6 +12,20 @@ export const metadata: Metadata = {
   description:
     "Every OTT platform WaveFlix tracks — Netflix, Prime Video, JioHotstar and more — updated live from TMDB.",
   alternates: { canonical: `${SITE_URL}/ott` },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/ott`,
+    siteName: SITE_NAME,
+    title: `All Streaming Platforms | ${SITE_NAME}`,
+    description:
+      "Every OTT platform WaveFlix tracks — Netflix, Prime Video, JioHotstar and more — updated live from TMDB.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `All Streaming Platforms | ${SITE_NAME}`,
+    description:
+      "Every OTT platform WaveFlix tracks — Netflix, Prime Video, JioHotstar and more — updated live from TMDB.",
+  },
 };
 
 export default async function OTTLibraryPage() {
@@ -18,6 +33,12 @@ export default async function OTTLibraryPage() {
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "OTT Platforms", url: `${SITE_URL}/ott` },
+        ]}
+      />
       <div className="wave-bg px-4 md:px-8 pt-8 pb-6 md:pt-14 md:pb-10 mb-2">
         <div className="relative z-10">
           <h1 className="font-display font-extrabold text-3xl md:text-5xl text-white mb-2 flex items-center gap-3">

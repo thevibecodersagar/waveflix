@@ -10,6 +10,7 @@ import CastRow from "@/components/CastRow";
 import ContentRow from "@/components/ContentRow";
 import PlayButton from "@/components/PlayButton";
 import DetailAppButton from "@/components/DetailAppButton";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const revalidate = 3600;
 // Any title not pre-built below is still rendered on first visit and then
@@ -65,8 +66,7 @@ export async function generateMetadata({
     const title = data.title || data.name;
     const year = (data.release_date || data.first_air_date || "").slice(0, 4);
     const formattedYear = year ? ` (${year})` : "";
-    const actionText = mediaType === "movie" ? "Full Movie Online Free HD" : "Full Series Online Free HD";
-    const pageTitle = `Watch ${title}${formattedYear} ${actionText}`;
+    const pageTitle = `${title}${formattedYear} — Cast, Synopsis, Rating & Info`;
     const description =
       data.overview
         ? `Watch ${title}${formattedYear} online free in HD on ${SITE_NAME}. ${data.overview.slice(0, 140)}...`
@@ -141,14 +141,23 @@ export default async function DetailsPage({
     popularity: r.popularity || 0,
   }));
 
+  const canonicalUrl = `${SITE_URL}/details/${mediaType}/${params.id}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": mediaType === "movie" ? "Movie" : "TVSeries",
     name: title,
+    url: canonicalUrl,
     description: data.overview || undefined,
     image: img.backdrop(data.backdrop_path, "w1280"),
     datePublished: releaseDate || undefined,
     genre: genres.map((g) => g.name),
+    actor:
+      cast.length > 0
+        ? cast.slice(0, 5).map((c: any) => ({
+            "@type": "Person",
+            name: c.name,
+          }))
+        : undefined,
     aggregateRating: data.vote_average
       ? {
         "@type": "AggregateRating",
@@ -161,6 +170,16 @@ export default async function DetailsPage({
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${SITE_URL}/` },
+          {
+            name: mediaType === "movie" ? "Movies" : "TV Shows",
+            url: `${SITE_URL}/${mediaType === "movie" ? "movies" : "tv-shows"}`,
+          },
+          { name: title, url: canonicalUrl },
+        ]}
+      />
       <script
         type="application/ld+json"
         // eslint-disable-next-line react/no-danger

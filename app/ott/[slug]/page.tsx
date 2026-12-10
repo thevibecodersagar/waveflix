@@ -6,6 +6,7 @@ import { getOTTPlatformBySlug, getOTTPlatforms, discoverByProvider, OTT_LOGO_URL
 import { SITE_URL } from "@/lib/site";
 import OTTSearch from "@/components/OTTSearch";
 import InfiniteGrid from "@/components/InfiniteGrid";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const revalidate = 3600;
 
@@ -36,6 +37,11 @@ export async function generateMetadata({
       title,
       description: platform.description,
       url: `${SITE_URL}/ott/${platform.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: platform.description,
     },
   };
 }
@@ -79,6 +85,13 @@ export default async function OTTPlatformPage({
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "OTT Platforms", url: `${SITE_URL}/ott` },
+          { name: platform.name, url: `${SITE_URL}/ott/${platform.slug}` },
+        ]}
+      />
       {/* ---------- Platform hero ---------- */}
       <div
         className="relative px-4 md:px-8 pt-8 pb-8 md:pt-14 md:pb-10 mb-2 overflow-hidden"

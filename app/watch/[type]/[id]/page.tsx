@@ -4,6 +4,7 @@ import { getDetails, getTrending, getPopular, img, MediaType } from "@/lib/tmdb"
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import WatchClient from "@/components/WatchClient";
 import ContentRow from "@/components/ContentRow";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -39,9 +40,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const mediaType = params.type as MediaType;
   if (mediaType !== "movie" && mediaType !== "tv") return {};
+  const numericId = params.id.split("-")[0];
 
   try {
-    const data = await getDetails(mediaType, params.id);
+    const data = await getDetails(mediaType, numericId);
     if (!data || data.success === false) return {};
     const title = data.title || data.name;
     const year = (data.release_date || data.first_air_date || "").slice(0, 4);
@@ -88,16 +90,29 @@ export default async function WatchPage({
 }) {
   const mediaType = params.type as MediaType;
   if (mediaType !== "movie" && mediaType !== "tv") notFound();
+  const numericId = params.id.split("-")[0];
 
   let data: any;
   try {
-    data = await getDetails(mediaType, params.id);
+    data = await getDetails(mediaType, numericId);
   } catch {
     notFound();
   }
   if (!data || data.success === false) notFound();
 
   const title = data.title || data.name;
+  const releaseDate = data.release_date || data.first_air_date;
+  const watchUrl = `${SITE_URL}/watch/${mediaType}/${params.id}`;
+  const detailsHref = `${SITE_URL}/details/${mediaType}/${params.id}`;
+  const videoJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `Watch ${title} Online`,
+    description: data.overview || `Stream ${title} online in HD on ${SITE_NAME}.`,
+    thumbnailUrl: img.backdrop(data.backdrop_path, "w1280"),
+    uploadDate: releaseDate || undefined,
+    embedUrl: watchUrl,
+  };
   const recommendations = (data.recommendations?.results || []).map((r: any) => ({
     id: r.id,
     mediaType: (r.media_type || mediaType) as MediaType,
@@ -113,6 +128,21 @@ export default async function WatchPage({
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: `${SITE_URL}/` },
+          {
+            name: mediaType === "movie" ? "Movies" : "TV Shows",
+            url: `${SITE_URL}/${mediaType === "movie" ? "movies" : "tv-shows"}`,
+          },
+          { name: title, url: detailsHref },
+          { name: "Watch", url: watchUrl },
+        ]}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd) }}
+      />
       {/* Next.js hoists these into <head> — warming up the connection to the
          embed servers before the iframe even mounts is what removes most of
          the "tap play, wait for the video to appear" delay. */}
