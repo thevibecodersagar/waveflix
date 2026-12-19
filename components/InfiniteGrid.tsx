@@ -79,10 +79,7 @@ export default function InfiniteGrid({
 
   return (
     <div>
-      <div
-        className="grid grid-flow-row-dense gap-4 md:gap-5 px-4 md:px-8"
-        style={{ gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))" }}
-      >
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-5 px-4 md:px-8">
         {items.map((item, i) => (
           <ContentCard key={`${item.mediaType}-${item.id}-${i}`} item={item} index={i} size="lg" fluid />
         ))}

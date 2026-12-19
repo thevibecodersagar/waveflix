@@ -58,10 +58,7 @@ export default async function OTTLibraryPage() {
           Couldn&apos;t load streaming platforms right now — try again in a bit.
         </p>
       ) : (
-        <div
-          className="grid gap-5 md:gap-7 px-4 md:px-8 pb-16"
-          style={{ gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))" }}
-        >
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-5 md:gap-7 px-4 md:px-8 pb-16">
           {platforms.map((platform, i) => (
             <OTTPlatformCard key={platform.slug} platform={platform} size="grid" index={i} />
           ))}

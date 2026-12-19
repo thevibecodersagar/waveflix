@@ -21,9 +21,9 @@ export default function ContentCard({
   fluid?: boolean;
 }) {
   const widths: Record<string, string> = {
-    sm: "w-[104px] md:w-[128px]",
-    md: "w-[122px] md:w-[152px]",
-    lg: "w-[140px] md:w-[176px]",
+    sm: "w-[130px] sm:w-[150px] md:w-[170px]",
+    md: "w-[150px] sm:w-[172px] md:w-[196px] lg:w-[216px]",
+    lg: "w-[165px] sm:w-[190px] md:w-[215px] lg:w-[235px]",
   };
 
   /* Staggered CSS fade-in — zero JS, zero rAF, browser handles natively */
@@ -52,8 +52,8 @@ export default function ContentCard({
               fill
               sizes={
                 fluid
-                  ? "(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 16vw"
-                  : "(max-width: 768px) 150px, 190px"
+                  ? "(max-width: 640px) 48vw, (max-width: 1024px) 25vw, 18vw"
+                  : "(max-width: 768px) 170px, 230px"
               }
               /* scale(1.05) instead of 1.10 — smaller composited layer, less VRAM */
               className="object-cover transition-transform duration-[400ms] group-hover:scale-[1.05]"
