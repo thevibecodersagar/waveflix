@@ -136,13 +136,11 @@ export default function SearchClient({ initialQuery }: { initialQuery: string })
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <ContentCard item={item} index={i} size="lg" />
+              <ContentCard item={item} index={i} size="lg" fluid />
             </motion.div>
           ))}
         </AnimatePresence>
       </div>
-
-      {/* Bottom banner ad */}
     </div>
   );
 }
